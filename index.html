@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NADIYA FASHION Premium Fashion Store</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0b0b0b;--card:#171717;--text:#fff;
+ --muted:#aaa;--gold:#d6b36a;--border:#333;
+}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;transition:.4s;
+ overflow-x:hidden;
+}
+body.light{
+ --bg:#f8f5ef;--card:#fff;--text:#171717;
+ --muted:#777;--border:#e5dfd4;
+}
+button{cursor:pointer;font:inherit}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+.gold{color:var(--gold)}
+header{
+ position:fixed;top:0;width:100%;z-index:100;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:18px 6%;background:#101010eF;
+ backdrop-filter:blur(15px);border-bottom:1px solid #ffffff20;
+}
+.light header{background:#fffffff0}
+.logo{font-size:25px;letter-spacing:3px;font-weight:900;color:var(--gold)}
+nav{display:flex;gap:25px}
+nav a{font-size:13px;letter-spacing:1px}
+nav a:hover{color:var(--gold)}
+.header-actions{display:flex;gap:10px;align-items:center}
+.small-btn{
+ padding:10px 13px;border:1px solid var(--gold);
+ color:var(--gold);background:transparent;border-radius:6px;
+}
+.cart-btn{position:relative}
+#cartCount{
+ position:absolute;top:-8px;right:-8px;
+ background:var(--gold);color:#111;border-radius:50%;
+ font-size:10px;padding:4px 6px;
+}
+.menu{display:none}
+.hero{
+ min-height:100vh;padding:130px 8% 60px;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:40px;
+ background:radial-gradient(ellipse at 75% 50%,#a7833b30,transparent 55%);
+}
+.hero-text{animation:slide 1s}
+.hero-text small{color:var(--gold);letter-spacing:5px}
+.hero h1{font-size:clamp(45px,7vw,85px);line-height:1.12;margin:25px 0}
+.hero p{color:var(--muted);line-height:2;max-width:480px}
+.gold-btn{
+ display:inline-block;background:var(--gold);color:#111;
+ padding:15px 28px;margin-top:25px;border:0;
+ font-weight:bold;letter-spacing:1px;border-radius:4px;
+ transition:.3s;
+}
+.gold-btn:hover{transform:translateY(-5px);box-shadow:0 10px 30px #d6b36a55}
+.hero-img{
+ height:550px;position:relative;perspective:1000px;
+}
+.hero-img img{
+ height:100%;border-radius:5px;
+ box-shadow:20px 20px 0 #d6b36a44;
+ animation:float 5s infinite ease-in-out;
+}
+.hero-label{
+ position:absolute;bottom:25px;left:-25px;
+ padding:20px;background:var(--gold);color:#111;
+ font-size:14px;letter-spacing:2px;
+}
+@keyframes float{50%{transform:translateY(-12px) rotateY(-2deg)}}
+@keyframes slide{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+section{padding:90px 7%;scroll-margin-top:70px}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{color:var(--gold);letter-spacing:4px}
+.heading h2{font-size:36px;margin:15px 0}
+.heading p{color:var(--muted)}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:18px
+}
+.cat{
+ position:relative;height:280px;overflow:hidden;cursor:pointer;
+}
+.cat img{height:100%;transition:.6s}
+.cat:hover img{transform:scale(1.1)}
+.cat div{
+ position:absolute;inset:0;background:linear-gradient(transparent,#000b);
+ display:flex;align-items:end;justify-content:center;
+ padding:25px;font-size:20px;letter-spacing:2px;
+}
+.products{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+}
+.product{
+ background:var(--card);border:1px solid var(--border);
+ overflow:hidden;transition:.4s;transform-style:preserve-3d;
+}
+.product:hover{transform:translateY(-10px) rotateX(2deg);box-shadow:0 20px 35px #0004}
+.product img{height:290px;transition:.5s}
+.product:hover img{transform:scale(1.04)}
+.product-info{padding:17px}
+.product-info h3{font-size:15px;margin-bottom:10px}
+.product-info p{color:var(--gold);font-size:17px}
+.product-info button{
+ width:100%;margin-top:15px;padding:12px;
+ background:transparent;border:1px solid var(--gold);
+ color:var(--gold);transition:.3s;
+}
+.product-info button:hover{background:var(--gold);color:#111}
+.banner{
+ min-height:360px;display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ background:linear-gradient(#0009,#000b),
+ url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500') center/cover;
+}
+.banner h2{font-size:clamp(35px,6vw,65px);letter-spacing:3px}
+.banner p{margin-top:15px;color:#ddd}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center
+}
+.about img{height:420px}
+.about p{color:var(--muted);line-height:2;margin-top:20px}
+.contact-box{max-width:600px;margin:auto}
+.contact-box input,.contact-box textarea{
+ width:100%;padding:15px;margin-bottom:15px;
+ border:1px solid var(--border);background:var(--card);
+ color:var(--text);outline:none;
+}
+.contact-box textarea{height:120px}
+footer{
+ background:var(--card);padding:45px 7%;
+ text-align:center;border-top:1px solid var(--border);
+}
+footer p{color:var(--muted);margin-top:15px}
+.overlay{
+ position:fixed;inset:0;background:#0009;z-index:199;display:none;
+}
+.overlay.show{display:block}
+.drawer{
+ position:fixed;right:-420px;top:0;width:min(400px,90%);
+ height:100vh;overflow:auto;background:var(--card);
+ z-index:200;padding:25px;transition:.4s;
+}
+.drawer.show{right:0}
+.drawer-head{display:flex;justify-content:space-between;margin-bottom:25px}
+.cart-item{
+ display:flex;gap:15px;align-items:center;
+ padding:12px 0;border-bottom:1px solid var(--border);
+}
+.cart-item img{width:65px;height:75px}
+.cart-item button{background:none;border:0;color:#e66}
+.total{margin-top:25px;font-size:20px;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:950px){
+ nav{display:none;position:absolute;top:75px;left:0;width:100%;
+ background:var(--card);padding:25px;flex-direction:column}
+ nav.open{display:flex}
+ .menu{display:block}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr;text-align:center}
+ .hero p{margin:auto}
+ .hero-img{height:430px;margin:20px}
+ .about{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ header{padding:15px 4%}
+ .logo{font-size:19px}
+ .hero{padding-left:6%;padding-right:6%}
+ .hero-img{height:350px}
+ .products{gap:10px}
+ .product img{height:210px}
+ .product-info{padding:10px}
+ .categories{gap:10px}
+ .cat{height:200px}
+ section{padding:70px 5%}
+ .heading h2{font-size:28px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="logo" href="#home">NADIYA <span>FASHION</span></a>
+
+ <nav id="nav">
+  <a href="#home" data-bn="হোম" data-en="HOME">হোম</a>
+  <a href="#categories" data-bn="ক্যাটাগরি" data-en="CATEGORIES">ক্যাটাগরি</a>
+  <a href="#shop" data-bn="শপ" data-en="SHOP">শপ</a>
+  <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="ABOUT">আমাদের সম্পর্কে</a>
+  <a href="#contact" data-bn="যোগাযোগ" data-en="CONTACT">যোগাযোগ</a>
+ </nav>
+
+ <div class="header-actions">
+  <button class="small-btn" id="language">EN</button>
+  <button class="small-btn" id="theme">☀</button>
+  <button class="small-btn cart-btn" id="openCart">
+   🛍 <span id="cartCount">0</span>
+  </button>
+  <button class="small-btn menu" id="menu">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-text">
+  <small data-bn="প্রিমিয়াম ফ্যাশন কালেকশন" data-en="PREMIUM FASHION COLLECTION">প্রিমিয়াম ফ্যাশন কালেকশন</small>
+  <h1>
+   <span data-bn="স্টাইল হোক" data-en="STYLE YOUR">স্টাইল হোক</span><br>
+   <span class="gold" data-bn="আপনার পরিচয়" data-en="IDENTITY">আপনার পরিচয়</span>
+  </h1>
+  <p data-bn="NADIYA FASHION-এ আবিষ্কার করুন আধুনিক ফ্যাশনের এক নতুন জগৎ। আপনার প্রতিদিনের স্টাইলে যোগ করুন আভিজাত্য ও সৌন্দর্য।"
+  data-en="Discover a new world of modern fashion at NADIYA FASHION. Add elegance and beauty to your everyday style.">
+  NADIYA FASHION-এ আবিষ্কার করুন আধুনিক ফ্যাশনের এক নতুন জগৎ। আপনার প্রতিদিনের স্টাইলে যোগ করুন আভিজাত্য ও সৌন্দর্য।
+  </p>
+  <a href="#shop" class="gold-btn" data-bn="এখনই কেনাকাটা করুন →" data-en="SHOP NOW →">এখনই কেনাকাটা করুন →</a>
+ </div>
+
+ <div class="hero-img">
+  <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900" alt="Fashion model">
+  <div class="hero-label">NADIYA COLLECTION 2026</div>
+ </div>
+</section>
+
+<section id="categories" class="reveal">
+ <div class="heading">
+  <small>EXPLORE</small>
+  <h2 data-bn="আমাদের ক্যাটাগরি" data-en="OUR CATEGORIES">আমাদের ক্যাটাগরি</h2>
+  <p data-bn="আপনার পছন্দের ফ্যাশন বেছে নিন" data-en="Find your favorite fashion">আপনার পছন্দের ফ্যাশন বেছে নিন</p>
+ </div>
+
+ <div class="categories">
+  <div class="cat" onclick="filterProducts('Women')">
+   <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600">
+   <div data-bn="নারীদের ফ্যাশন" data-en="WOMEN">নারীদের ফ্যাশন</div>
+  </div>
+  <div class="cat" onclick="filterProducts('Men')">
+   <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600">
+   <div data-bn="পুরুষদের ফ্যাশন" data-en="MEN">পুরুষদের ফ্যাশন</div>
+  </div>
+  <div class="cat" onclick="filterProducts('Shoes')">
+   <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+   <div data-bn="জুতা" data-en="SHOES">জুতা</div>
+  </div>
+  <div class="cat" onclick="filterProducts('Accessories')">
+   <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600">
+   <div data-bn="অ্যাক্সেসরিজ" data-en="ACCESSORIES">অ্যাক্সেসরিজ</div>
+  </div>
+ </div>
+</section>
+
+<section id="shop" class="reveal">
+ <div class="heading">
+  <small>NEW ARRIVALS</small>
+  <h2 data-bn="আমাদের কালেকশন" data-en="OUR COLLECTION">আমাদের কালেকশন</h2>
+  <p data-bn="আপনার জন্য বাছাই করা বিশেষ পণ্য" data-en="Specially selected products for you">আপনার জন্য বাছাই করা বিশেষ পণ্য</p>
+  <button class="small-btn" onclick="filterProducts('All')" data-bn="সব পণ্য" data-en="ALL PRODUCTS">সব পণ্য</button>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="banner">
+ <div>
+  <small class="gold">NADIYA FASHION</small>
+  <h2>BE UNIQUE. <span class="gold">BE YOU.</span></h2>
+  <p data-bn="ফ্যাশন শুধু পোশাক নয়, এটি আপনার ব্যক্তিত্ব।"
+  data-en="Fashion is not just clothing, it is your personality.">
+  ফ্যাশন শুধু পোশাক নয়, এটি আপনার ব্যক্তিত্ব।
+  </p>
+  <a href="#shop" class="gold-btn" data-bn="কালেকশন দেখুন" data-en="EXPLORE COLLECTION">কালেকশন দেখুন</a>
+ </div>
+</section>
+
+<section id="about" class="reveal">
+ <div class="about">
+  <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=900" alt="Fashion collection">
+  <div>
+   <small class="gold">OUR STORY</small>
+   <h2 data-bn="NADIYA FASHION সম্পর্কে" data-en="ABOUT NADIYA FASHION">NADIYA FASHION সম্পর্কে</h2>
+   <p data-bn="NADIYA FASHION একটি আধুনিক ফ্যাশন ব্র্যান্ডের ডিজাইন কনসেপ্ট। আমাদের লক্ষ্য হলো আপনার কাছে সুন্দর, স্টাইলিশ ও আকর্ষণীয় ফ্যাশন কালেকশন উপস্থাপন করা।"
+   data-en="NADIYA FASHION is a modern fashion brand concept. Our goal is to bring beautiful, stylish and attractive fashion collections to you.">
+   NADIYA FASHION একটি আধুনিক ফ্যাশন ব্র্যান্ডের ডিজাইন কনসেপ্ট। আমাদের লক্ষ্য হলো আপনার কাছে সুন্দর, স্টাইলিশ ও আকর্ষণীয় ফ্যাশন কালেকশন উপস্থাপন করা।
+   </p>
+   <a href="#contact" class="gold-btn" data-bn="যোগাযোগ করুন" data-en="CONTACT US">যোগাযোগ করুন</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="reveal">
+ <div class="heading">
+  <small>GET IN TOUCH</small>
+  <h2 data-bn="আমাদের সাথে যোগাযোগ" data-en="CONTACT US">আমাদের সাথে যোগাযোগ</h2>
+ </div>
+ <form class="contact-box" id="contactForm">
+  <input id="customerName" required placeholder="আপনার নাম / Your Name">
+  <input type="email" required placeholder="ইমেইল / Email">
+  <textarea required placeholder="আপনার মেসেজ / Your Message"></textarea>
+  <button class="gold-btn" type="submit" data-bn="মেসেজ পাঠান" data-en="SEND MESSAGE">মেসেজ পাঠান</button>
+  <p id="formMessage"></p>
+ </form>
+</section>
+</main>
+
+<footer>
+ <h2 class="logo">NADIYA FASHION</h2>
+ <p>BE UNIQUE. BE YOU.</p>
+ <p>© 2026 NADIYA FASHION. All Rights Reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+ <div class="drawer-head">
+  <h2 data-bn="আপনার কার্ট" data-en="YOUR CART">আপনার কার্ট</h2>
+  <button class="small-btn" id="closeCart">✕</button>
+ </div>
+ <div id="cartItems"></div>
+ <div class="total"><span data-bn="মোট:" data-en="TOTAL:">মোট:</span> <span id="total">0</span></div>
+ <button class="gold-btn" style="width:100%" onclick="checkout()" data-bn="অর্ডার করুন" data-en="PLACE ORDER">অর্ডার করুন</button>
+</aside>
+
+<script>
+const products=[
+ {id:1,name:'Elegant Dress',bn:'এলিগ্যান্ট ড্রেস',price:2500,cat:'Women',img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600'},
+ {id:2,name:'Luxury Outfit',bn:'লাক্সারি পোশাক',price:3200,cat:'Women',img:'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600'},
+ {id:3,name:'Classic Shirt',bn:'ক্লাসিক শার্ট',price:1800,cat:'Men',img:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600'},
+ {id:4,name:'Premium Jacket',bn:'প্রিমিয়াম জ্যাকেট',price:4500,cat:'Men',img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600'},
+ {id:5,name:'Sport Shoes',bn:'স্পোর্টস জুতা',price:2800,cat:'Shoes',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600'},
+ {id:6,name:'Fashion Sneakers',bn:'ফ্যাশন স্নিকার্স',price:3500,cat:'Shoes',img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600'},
+ {id:7,name:'Luxury Watch',bn:'লাক্সারি ঘড়ি',price:5500,cat:'Accessories',img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600'},
+ {id:8,name:'Fashion Bag',bn:'ফ্যাশন ব্যাগ',price:3900,cat:'Accessories',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600'}
+];
+
+let language='bn';
+let cart=[];
+let currentFilter='All';
+
+const productsBox=document.getElementById('products');
+
+function renderProducts(){
+ const list=currentFilter==='All'?products:products.filter(p=>p.cat===currentFilter);
+ productsBox.innerHTML=list.map(p=>`
+ <article class="product">
+  <img src="${p.img}" alt="${p.name}" loading="lazy">
+  <div class="product-info">
+   <h3>${language==='bn'?p.bn:p.name}</h3>
+   <p>৳ ${p.price.toLocaleString()}</p>
+   <button onclick="addToCart(${p.id})">
+   ${language==='bn'?'কার্টে যোগ করুন +':'ADD TO CART +'}
+   </button>
+  </div>
+ </article>
+ `).join('');
+}
+
+function filterProducts(cat){
+ currentFilter=cat;
+ renderProducts();
+ document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(id){
+ const item=cart.find(p=>p.id===id);
+ if(item)item.qty++;
+ else cart.push({...products.find(p=>p.id===id),qty:1});
+ updateCart();
+}
+
+function updateCart(){
+ document.getElementById('cartCount').textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById('cartItems').innerHTML=cart.map(p=>`
+ <div class="cart-item">
+  <img src="${p.img}">
+  <div style="flex:1">
+   <b>${language==='bn'?p.bn:p.name}</b>
+   <p>৳ ${p.price.toLocaleString()} × ${p.qty}</p>
+   <button onclick="removeItem(${p.id})">Remove</button>
+  </div>
+ </div>
+ `).join('');
+ document.getElementById('total').textContent='৳ '+cart.reduce((s,p)=>s+p.price*p.qty,0).toLocaleString();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function openDrawer(){
+ document.getElementById('drawer').classList.add('show');
+ document.getElementById('overlay').classList.add('show');
+}
+function closeDrawer(){
+ document.getElementById('drawer').classList.remove('show');
+ document.getElementById('overlay').classList.remove('show');
+}
+document.getElementById('openCart').onclick=openDrawer;
+document.getElementById('closeCart').onclick=closeDrawer;
+document.getElementById('overlay').onclick=closeDrawer;
+
+function changeLanguage(){
+ language=language==='bn'?'en':'bn';
+ document.documentElement.lang=language;
+ document.getElementById('language').textContent=language==='bn'?'EN':'বাংলা';
+
+ document.querySelectorAll('[data-bn]').forEach(el=>{
+  el.textContent=el.dataset[language];
+ });
+ renderProducts();
+ updateCart();
+}
+document.getElementById('language').onclick=changeLanguage;
+
+document.getElementById('theme').onclick=()=>{
+ document.body.classList.toggle('light');
+ document.getElementById('theme').textContent=
+ document.body.classList.contains('light')?'🌙':'☀';
+};
+
+document.getElementById('menu').onclick=()=>{
+ document.getElementById('nav').classList.toggle('open');
+};
+
+document.querySelectorAll('#nav a').forEach(a=>{
+ a.onclick=()=>document.getElementById('nav').classList.remove('open');
+});
+
+function checkout(){
+ if(!cart.length){
+  alert(language==='bn'?'আপনার কার্ট খালি!':'Your cart is empty!');
+  return;
+ }
+ alert(language==='bn'?
+ 'অর্ডার নেওয়ার জন্য WhatsApp/পেমেন্ট সিস্টেম সংযুক্ত করতে হবে।':
+ 'Connect WhatsApp or a payment system to receive orders.');
+}
+
+document.getElementById('contactForm').onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById('formMessage').textContent=
+ language==='bn'?'ধন্যবাদ! ফর্মটি পূরণ হয়েছে।':'Thank you! Form submitted.';
+ e.target.reset();
+};
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting)e.target.classList.add('visible');
+ });
+},{threshold:.1});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
